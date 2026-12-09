@@ -1,5 +1,3 @@
-Shop357
-
 357 Motorcycle Parts and Accessories Shop - a Procurement and Inventory System (Windows desktop app, C# WinForms, SQLite database).
 
 Modules

@@ -52,6 +52,6 @@ The database file is saved at:
 
 | Name | Role |
 |---|---|
-| Jewel Sabang | Role |
-| Nideous Gonzaga | Role |
-| Ryle Reymond Mulet | Role |
+| Jewel Sabang | Project Lead |
+| Nideous Gonzaga | Frontend / UI Developer |
+| Ryle Reymond Mulet | QA / Documentation Specialist |

@@ -45,8 +45,7 @@ The database file is saved at:
 
 ## Source Code and Installer
 
-- **Source Code:** Available in this repository.
-- **Installer:** Available under the Releases section.
+- (https://github.com/rylemulet008/fixed_357.git) Available under the Releases section.
 
 ## Development Team
 

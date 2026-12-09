@@ -1,0 +1,144 @@
+erDiagram
+    Users {
+        int UserId PK
+        text Username UK
+        text PasswordHash
+        text FullName
+        text Role "Owner or Staff"
+        int IsActive
+    }
+    Categories {
+        int CategoryId PK
+        text Name UK
+    }
+    Products {
+        int ProductId PK
+        text Code UK
+        text Name
+        int CategoryId FK
+        text Brand
+        text CompatibleModel
+        int Quantity
+        int MinStock
+        int ReorderQty
+        real UnitCost
+        real SellingPrice
+        int IsActive
+    }
+    Suppliers {
+        int SupplierId PK
+        text Name UK
+        text ContactPerson
+        text Phone
+        text Address
+        int IsActive
+    }
+    StockMovements {
+        int MovementId PK
+        int ProductId FK
+        int QtyChange
+        int QtyAfter
+        text Reason
+        text RefType
+        int RefId
+        int CreatedBy FK
+        text CreatedAt
+    }
+    PurchaseRequests {
+        int PrId PK
+        text PrNumber
+        text Status
+        text Remarks
+        int CreatedBy FK
+        int ApprovedBy FK
+        text RejectReason
+    }
+    PurchaseRequestItems {
+        int PrItemId PK
+        int PrId FK
+        int ProductId FK
+        int Quantity
+        text Specs
+    }
+    Quotations {
+        int QuotationId PK
+        int PrId FK
+        int SupplierId FK
+        int DeliveryDays
+        text Notes
+        int IsSelected
+        int CreatedBy FK
+    }
+    QuotationItems {
+        int QItemId PK
+        int QuotationId FK
+        int PrItemId FK
+        real UnitPrice
+        text Specs
+    }
+    PurchaseOrders {
+        int PoId PK
+        text PoNumber
+        int PrId FK
+        int QuotationId FK
+        int SupplierId FK
+        text PaymentMethod
+        int IsPaid
+        text Status
+        text ExpectedDate
+        real TotalAmount
+        int CreatedBy FK
+    }
+    PurchaseOrderItems {
+        int PoItemId PK
+        int PoId FK
+        int ProductId FK
+        int Quantity
+        real UnitPrice
+        int ReceivedQty
+    }
+    Deliveries {
+        int DeliveryId PK
+        int PoId FK
+        int ReceivedBy FK
+        text ReceivedAt
+        text Status
+        text Notes
+    }
+    DeliveryItems {
+        int DeliveryItemId PK
+        int DeliveryId FK
+        int PoItemId FK
+        int ReceivedQty
+        int DamagedQty
+        text Notes
+    }
+    Notifications {
+        int NotificationId PK
+        text ForRole
+        text Message
+        text RefType
+        int RefId
+        int IsRead
+        text CreatedAt
+    }
+
+    Categories ||--o{ Products : "groups"
+    Products ||--o{ StockMovements : "logged in"
+    Users ||--o{ StockMovements : "made by"
+    Users ||--o{ PurchaseRequests : "creates / approves"
+    PurchaseRequests ||--|{ PurchaseRequestItems : "has"
+    Products ||--o{ PurchaseRequestItems : "requested"
+    PurchaseRequests ||--o{ Quotations : "receives"
+    Suppliers ||--o{ Quotations : "gives"
+    Quotations ||--|{ QuotationItems : "prices"
+    PurchaseRequestItems ||--o{ QuotationItems : "priced by"
+    PurchaseRequests ||--o{ PurchaseOrders : "becomes"
+    Quotations ||--o| PurchaseOrders : "selected for"
+    Suppliers ||--o{ PurchaseOrders : "supplies"
+    PurchaseOrders ||--|{ PurchaseOrderItems : "has"
+    Products ||--o{ PurchaseOrderItems : "ordered"
+    PurchaseOrders ||--o{ Deliveries : "received as"
+    Users ||--o{ Deliveries : "received by"
+    Deliveries ||--|{ DeliveryItems : "has"
+    PurchaseOrderItems ||--o{ DeliveryItems : "checked in"

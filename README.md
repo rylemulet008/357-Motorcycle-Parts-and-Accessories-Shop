@@ -1,25 +1,57 @@
-357 Motorcycle Parts and Accessories Shop - a Procurement and Inventory System (Windows desktop app, C# WinForms, SQLite database).
+# 357 Motorcycle Parts and Accessories Shop
+### A Procurement and Inventory System
 
-Modules
-Inventory - products, stock levels, low-stock alerts, stock adjustments
-Requisition - purchase requests, Owner approval
-Purchasing - supplier quotations, comparison, purchase orders
-Delivery - receiving deliveries, damaged or missing items
-Reports, Suppliers, Users, Notifications
+A Windows desktop application developed using **C# Windows Forms** and an **SQL Database**.
 
-Log in with:
+## Modules
 
-Username	Password	Role
-owner	owner123	Owner
-staff	staff123	Staff
+### 1. Inventory
+- Product management
+- Stock level monitoring
+- Low-stock alerts
+- Stock adjustments
 
-The database file is saved at %LocalAppData%\Shop357\shop357.db.
+### 2. Requisition
+- Purchase requests
+- Owner approval
 
-Source code and installer
+### 3. Purchasing
+- Supplier quotations
+- Quotation comparison
+- Purchase orders
 
-Source code is in this repository. The installer is under Releases.
+### 4. Delivery
+- Receiving deliveries
+- Reporting damaged or missing items
 
-Team
-Jewel Sabang - Role
-Nideous Gonzaga - Role
-Ryle Reymond Mulet - Role
+### 5. Other Features
+- Reports
+- Supplier management
+- User management
+- Notifications
+
+## Login Credentials
+
+| Username | Password | Role |
+|---|---|---|
+| owner | owner123 | Owner |
+| staff | staff123 | Staff |
+
+## Database Location
+
+The database file is saved at:
+
+`%LocalAppData%\Shop357\shop357.db`
+
+## Source Code and Installer
+
+- **Source Code:** Available in this repository.
+- **Installer:** Available under the Releases section.
+
+## Development Team
+
+| Name | Role |
+|---|---|
+| Jewel Sabang | Role |
+| Nideous Gonzaga | Role |
+| Ryle Reymond Mulet | Role |

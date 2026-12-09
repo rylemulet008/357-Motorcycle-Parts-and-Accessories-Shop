@@ -1,4 +1,4 @@
-# 357 Motorcycle Parts and Accessories Shop
+# 357 Motorcycle Parts and Accessories Shop (Docs)
 ### A Procurement and Inventory System
 
 A Windows desktop application developed using **C# Windows Forms** and an **SQL Database**.
